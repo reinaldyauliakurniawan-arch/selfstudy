@@ -13,3 +13,10 @@ toefl books/
 # User uploads
 htdocs/uploads/*
 !htdocs/uploads/.htaccess
+
+# Local working notes and source assets (not needed to run the app)
+*AUDIT*.md
+PRD*.md
+DECISIONS.md
+/*.png
+/*.svg

@@ -51,4 +51,3 @@ Klik **Download PDF**, lalu di jendela cetak pilih tujuan **Save as PDF**. Untuk
 - Uji fungsi penilaian dan skor: `php -d zend.assertions=1 htdocs/app/lib/grading.php`, `scoring.php`, `drive.php`, `certificate.php`.
 - Server lokal: impor `install/schema.sql` ke MySQL lokal, isi `app/config.php`, lalu `php -S 127.0.0.1:8080 -t htdocs`.
 - Halaman contoh komponen: `?r=dev/components` (hanya muncul kalau `APP_DEBUG = true`).
-- Keputusan teknis dicatat di `DECISIONS.md`.
