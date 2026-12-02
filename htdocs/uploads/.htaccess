@@ -1,0 +1,5 @@
+Options -Indexes
+# No PHP execution in uploads: refuse any script file outright.
+<FilesMatch "\.(php|phtml|phar|php\d|pht|cgi|pl|py|sh)$">
+  Deny from all
+</FilesMatch>

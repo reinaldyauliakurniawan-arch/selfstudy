@@ -1,0 +1,15 @@
+# Secrets and local-only notes
+kredensial.txt
+TEST-ACCOUNTS.md
+htdocs/app/config.php
+
+# Database dumps, deploy scripts and logs
+backup/
+.deploy_tmp/
+
+# Copyrighted source books (large, not ours to publish)
+toefl books/
+
+# User uploads
+htdocs/uploads/*
+!htdocs/uploads/.htaccess
