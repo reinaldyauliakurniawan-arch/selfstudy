@@ -356,7 +356,8 @@ function tests_add_questions(): void
     }
     $added = tx(function () use ($section, $ids) {
         $sid = (int) $section['id'];
-        $have = array_flip(array_map('intval', q('SELECT question_id FROM section_questions WHERE section_id = ?', [$sid])->fetchAll(PDO::FETCH_COLUMN)));
+        // Whole test, not just this section: an attempt holds each question once (PK attempt_id, question_id).
+        $have = array_flip(array_map('intval', q('SELECT sq.question_id FROM section_questions sq JOIN test_sections ts ON ts.id = sq.section_id WHERE ts.test_id = ?', [(int) $section['test_id']])->fetchAll(PDO::FETCH_COLUMN)));
         $pos = (int) q_val('SELECT COALESCE(MAX(position), 0) FROM section_questions WHERE section_id = ?', [$sid]);
         $added = 0;
         $donePassages = [];
