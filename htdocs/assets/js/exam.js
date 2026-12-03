@@ -8,6 +8,7 @@
   const isToefl = root.dataset.toefl === '1';
   const position = +root.dataset.position;
   const isLast = root.dataset.last === '1';
+  const preview = root.dataset.preview === '1'; // staff preview: no attempt, nothing is saved
   const cards = [...document.querySelectorAll('.qcard')];
   const navBtns = [...document.querySelectorAll('#qnav button')];
   const saveState = document.getElementById('save-state');
@@ -110,6 +111,7 @@
     navBtns[i].setAttribute('aria-label', navBtns[i].getAttribute('aria-label').replace(/ \(.*\)$/, '') + (card.dataset.flag === '1' ? ' (' + L['exam.flag'] + ')' : ''));
   }
   function queue(qid, patch) {
+    if (preview) return;
     pending[qid] = Object.assign(pending[qid] || {}, patch);
     backup();
     clearTimeout(timer);
@@ -223,7 +225,7 @@
   }
 
   const finishBtn = document.getElementById('btn-finish') || document.getElementById('btn-submit');
-  finishBtn.addEventListener('click', async () => {
+  if (finishBtn) finishBtn.addEventListener('click', async () => {
     const unanswered = cards.filter((c) => !isAnswered(c)).length;
     const flagged = cards.filter((c) => c.dataset.flag === '1').length;
     const p = document.getElementById('dlg-submit-text');

@@ -39,9 +39,11 @@ function tests_index(): void
     require_staff();
     $params = [];
     $where = '1=1';
+    $canView = '1';
     if (!is_admin()) {
-        $where = '(t.created_by = ? OR EXISTS (SELECT 1 FROM test_classes tc JOIN class_tutors ct ON ct.class_id = tc.class_id WHERE tc.test_id = t.id AND ct.user_id = ?))';
-        $params = [uid(), uid()];
+        // Same rule as _test_for_view(); tests open to all students are listed too, for preview only.
+        $canView = '(t.created_by = ' . (int) uid() . ' OR EXISTS (SELECT 1 FROM test_classes tc JOIN class_tutors ct ON ct.class_id = tc.class_id WHERE tc.test_id = t.id AND ct.user_id = ' . (int) uid() . '))';
+        $where = "($canView OR t.visibility = 'all')";
     }
     $status = in_array($_GET['status'] ?? '', ['draft', 'published'], true) ? $_GET['status'] : '';
     if ($status) {
@@ -49,7 +51,7 @@ function tests_index(): void
         $params[] = $status;
     }
     $p = paginate((int) q_val("SELECT COUNT(*) FROM tests t WHERE $where", $params));
-    $rows = q_all("SELECT t.*, u.name AS creator,
+    $rows = q_all("SELECT t.*, u.name AS creator, $canView AS can_view,
         (SELECT COUNT(*) FROM section_questions sq JOIN test_sections ts ON ts.id = sq.section_id WHERE ts.test_id = t.id) AS qcount,
         (SELECT COUNT(*) FROM attempts a WHERE a.test_id = t.id AND a.kind = 'full' AND a.status = 'submitted') AS done
         FROM tests t JOIN users u ON u.id = t.created_by WHERE $where ORDER BY REGEXP_REPLACE(t.title, '[0-9]+', ''), CAST(REGEXP_SUBSTR(t.title, '[0-9]+') AS UNSIGNED), t.title LIMIT {$p['limit']} OFFSET {$p['offset']}", $params);
@@ -226,6 +228,29 @@ function _publish_problems(array $test, array $sections, array $classIds): array
         $p[] = t('tests.p_no_audio', ['n' => $noAudio]);
     }
     return $p;
+}
+
+/** Staff preview of the student test screen: every section on one page, no attempt row, nothing saved. */
+function tests_preview(): void
+{
+    require_staff();
+    $test = q_one('SELECT * FROM tests WHERE id = ?', [get_int('id')]) ?? abort(404);
+    // Questions only, no student data: tutors may preview any test open to all students, like the ones their classes get.
+    if (!is_admin() && (int) $test['created_by'] !== uid() && $test['visibility'] !== 'all') {
+        _test_for_view((int) $test['id']);
+    }
+    $sections = test_sections((int) $test['id']);
+    $questions = q_all('SELECT sq.question_id, sq.section_id, NULL AS selected_option, NULL AS answer_text, 0 AS is_flagged,
+        q.type, q.prompt, q.options, q.passage_id
+        FROM test_sections ts JOIN section_questions sq ON sq.section_id = ts.id JOIN questions q ON q.id = sq.question_id
+        WHERE ts.test_id = ? ORDER BY ts.position, sq.position', [$test['id']]);
+    $passageIds = array_values(array_unique(array_filter(array_map(fn($q) => (int) $q['passage_id'], $questions))));
+    $passages = $passageIds ? array_column(q_all('SELECT id, type, title, body_text, drive_file_id FROM passages WHERE id IN (' . in_list($passageIds) . ')', $passageIds), null, 'id') : [];
+    render('exam/take', [
+        'a' => ['id' => 0, 'title' => $test['title'], 'kind' => 'full'], 'isToefl' => false, 'current' => null, 'questions' => $questions, 'passages' => $passages,
+        'remaining' => null, 'sectionTitles' => array_column($sections, 'title', 'id'), 'sectionCount' => count($sections), 'previewOf' => (int) $test['id'],
+        'bodyClass' => 'exam-body', 'bare' => true, 'mainClass' => '', 'scripts' => ['js/exam.js'],
+    ], t('tests.preview_title', ['title' => $test['title']]));
 }
 
 function tests_status(): void

@@ -3,8 +3,12 @@ $letters = ['A', 'B', 'C', 'D', 'E'];
 $total = count($questions);
 $isLastSection = !$isToefl || (int) $current['position'] >= $sectionCount;
 $sectionLabel = $isToefl ? t('exam.section_of', ['n' => $current['position'], 'total' => $sectionCount, 'title' => $current['title']]) : ($a['kind'] === 'retry' ? t('exam.retry_label') : '');
+$previewOf ??= 0;
+if ($previewOf) {
+    $sectionLabel = t('tests.preview_label');
+}
 ?>
-<div id="exam" data-attempt="<?= (int) $a['id'] ?>" data-remaining="<?= $remaining === null ? '' : (int) $remaining ?>" data-toefl="<?= $isToefl ? 1 : 0 ?>"
+<div id="exam" data-preview="<?= $previewOf ? 1 : 0 ?>" data-attempt="<?= (int) $a['id'] ?>" data-remaining="<?= $remaining === null ? '' : (int) $remaining ?>" data-toefl="<?= $isToefl ? 1 : 0 ?>"
   data-position="<?= $isToefl ? (int) $current['position'] : 0 ?>" data-last="<?= $isLastSection ? 1 : 0 ?>"
   data-lang="<?= e(json_encode(t_many(['common.saving', 'common.saved', 'common.save_failed', 'exam.time_left_10', 'exam.time_left_5', 'exam.time_left_1', 'exam.time_up', 'exam.flag', 'exam.unflag', 'exam.reading', 'exam.questions_tab', 'exam.offline']))) ?>">
 <header class="exam-bar">
@@ -18,7 +22,9 @@ $sectionLabel = $isToefl ? t('exam.section_of', ['n' => $current['position'], 't
       <span class="visually-hidden" id="timer-live" aria-live="polite"></span>
     <?php endif ?>
     <span class="save-state" id="save-state" aria-live="polite"></span>
-    <?php if ($isToefl && !$isLastSection): ?>
+    <?php if ($previewOf): ?>
+      <a class="btn btn-primary" href="<?= e(url('tests/edit', ['id' => $previewOf])) ?>"><?= e(t('tests.preview_close')) ?></a>
+    <?php elseif ($isToefl && !$isLastSection): ?>
       <button class="btn btn-primary" type="button" id="btn-finish"><?= e(t('exam.finish_section')) ?></button>
     <?php else: ?>
       <button class="btn btn-primary" type="button" id="btn-submit"><?= e(t('exam.submit')) ?></button>

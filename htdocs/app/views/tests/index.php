@@ -24,7 +24,10 @@
     <p class="meta"><span><?= e($r['creator']) ?></span></p>
     <div class="btn-row">
       <?php if ($mine): ?><a class="btn btn-secondary btn-sm" href="<?= e(url('tests/edit', ['id' => $r['id']])) ?>"><?= e(t('common.edit')) ?></a><?php endif ?>
-      <a class="btn btn-ghost btn-sm" href="<?= e(url('tests/results', ['id' => $r['id']])) ?>"><?= e(t('tests.results')) ?></a>
+      <a class="btn btn-ghost btn-sm" href="<?= e(url('tests/preview', ['id' => $r['id']])) ?>"><?= e(t('tests.preview')) ?></a>
+      <?php if ($r['can_view']): ?>
+        <a class="btn btn-ghost btn-sm" href="<?= e(url('tests/results', ['id' => $r['id']])) ?>"><?= e(t('tests.results')) ?></a>
+      <?php endif ?>
     </div>
   </article>
   <?php endforeach ?>

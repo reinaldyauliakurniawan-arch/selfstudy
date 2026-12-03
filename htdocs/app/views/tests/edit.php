@@ -12,6 +12,7 @@ $msg = fn($k) => isset($errors[$k]) ? '<p class="field-error" id="t-' . $k . '-e
   </div>
   <?php if ($id): ?>
   <div class="actions">
+    <a class="btn btn-ghost" href="<?= e(url('tests/preview', ['id' => $id])) ?>"><?= e(t('tests.preview')) ?></a>
     <a class="btn btn-ghost" href="<?= e(url('tests/results', ['id' => $id])) ?>"><?= e(t('tests.results')) ?></a>
     <form method="post" action="<?= e(url('tests/status')) ?>"><?= csrf_field() ?><input type="hidden" name="id" value="<?= $id ?>">
       <?php if ($test['status'] === 'published'): ?>
