@@ -83,6 +83,19 @@
   segBtns.forEach((b) => b.addEventListener('click', () => show(+b.dataset.go, true)));
   btnPrev.addEventListener('click', () => show(idx - 1, true));
   btnNext.addEventListener('click', () => show(idx + 1, true));
+  // Audio cards can shrink to their header. The player stays loaded (only clipped), so playback continues.
+  const audioKey = 'jsl-audio-hidden';
+  const setAudioHidden = (hide) => {
+    document.querySelectorAll('.audio-card').forEach((c) => {
+      c.classList.toggle('collapsed', hide);
+      const b = c.querySelector('[data-audio-toggle]');
+      b.setAttribute('aria-expanded', String(!hide));
+      b.textContent = L[hide ? 'exam.show' : 'exam.hide'];
+    });
+    try { localStorage.setItem(audioKey, hide ? '1' : '0'); } catch (e) { /* preference is optional */ }
+  };
+  document.querySelectorAll('[data-audio-toggle]').forEach((b) => b.addEventListener('click', () => setAudioHidden(b.getAttribute('aria-expanded') === 'true')));
+  try { if (localStorage.getItem(audioKey) === '1') setAudioHidden(true); } catch (e) { /* ignore */ }
   const qnavToggle = document.getElementById('qnav-toggle');
   qnavToggle.addEventListener('click', () => {
     const open = qnavToggle.getAttribute('aria-expanded') !== 'true';

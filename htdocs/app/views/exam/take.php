@@ -95,9 +95,12 @@ foreach ($questions as $q) {
             <p class="eyebrow"><?= e(t('passage.type_listening')) ?></p>
             <h2><?= e($p['title'] ?: t('passage.type_listening')) ?></h2>
           </div>
-          <span class="pill"><?= icon('audio') ?><span><?= e(t('exam.track_of', ['n' => $li + 1, 'total' => count($listening)])) ?></span></span>
+          <div class="audio-tools">
+            <span class="pill"><?= icon('audio') ?><span><?= e(t('exam.track_of', ['n' => $li + 1, 'total' => count($listening)])) ?></span></span>
+            <button type="button" class="chip-btn" data-audio-toggle aria-expanded="true" aria-controls="audio-box-<?= (int) $p['id'] ?>"><?= e(t('exam.hide')) ?></button>
+          </div>
         </header>
-        <div class="audio-box"><?= drive_player((string) $p['drive_file_id'], $p['title'] ?: t('passage.type_listening')) ?></div>
+        <div class="audio-box" id="audio-box-<?= (int) $p['id'] ?>"><?= drive_player((string) $p['drive_file_id'], $p['title'] ?: t('passage.type_listening')) ?></div>
       </article>
       <?php endforeach ?>
     </div>
