@@ -86,13 +86,19 @@ foreach ($questions as $q) {
   </aside>
 
   <div class="exam-content">
-    <?php $listening = array_filter($passages, fn($p) => $p['type'] === 'listening'); if ($listening): require_once APP_DIR . '/lib/drive.php'; ?>
-    <div class="island" id="island" hidden>
-      <?php foreach ($listening as $p): ?>
-      <section class="island-item" data-island="<?= (int) $p['id'] ?>" hidden aria-label="<?= e($p['title'] ?: t('passage.type_listening')) ?>">
-        <p class="island-label"><?= icon('audio') ?><span><?= e($p['title'] ?: t('passage.type_listening')) ?></span></p>
-        <?= drive_player((string) $p['drive_file_id'], $p['title'] ?: t('passage.type_listening')) ?>
-      </section>
+    <?php $listening = array_values(array_filter($passages, fn($p) => $p['type'] === 'listening')); if ($listening): require_once APP_DIR . '/lib/drive.php'; ?>
+    <div class="audio-stack" id="island" hidden>
+      <?php foreach ($listening as $li => $p): ?>
+      <article class="xcard audio-card" data-island="<?= (int) $p['id'] ?>" hidden>
+        <header class="audio-head">
+          <div>
+            <p class="eyebrow"><?= e(t('passage.type_listening')) ?></p>
+            <h2><?= e($p['title'] ?: t('passage.type_listening')) ?></h2>
+          </div>
+          <span class="pill"><?= icon('audio') ?><span><?= e(t('exam.track_of', ['n' => $li + 1, 'total' => count($listening)])) ?></span></span>
+        </header>
+        <div class="audio-box"><?= drive_player((string) $p['drive_file_id'], $p['title'] ?: t('passage.type_listening')) ?></div>
+      </article>
       <?php endforeach ?>
     </div>
     <?php endif ?>

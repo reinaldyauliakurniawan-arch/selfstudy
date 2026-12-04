@@ -487,6 +487,7 @@ return [
     'exam.hide' => 'Hide',
     'exam.show' => 'Show',
     'exam.sections' => 'Sections',
+    'exam.track_of' => 'Part {n} of {total}',
     'exam.submit_title' => 'Submit your answers?',
     'exam.finish_title' => 'Finish this section?',
     'exam.submit_summary' => '{unanswered} questions not answered, {flagged} flagged for review.',
