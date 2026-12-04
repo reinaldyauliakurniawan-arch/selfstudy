@@ -96,6 +96,17 @@
   };
   document.querySelectorAll('[data-audio-toggle]').forEach((b) => b.addEventListener('click', () => setAudioHidden(b.getAttribute('aria-expanded') === 'true')));
   try { if (localStorage.getItem(audioKey) === '1') setAudioHidden(true); } catch (e) { /* ignore */ }
+  // Focus mode: collapse the top bar to its tools (timer, counter, submit).
+  const barToggle = document.getElementById('bar-toggle');
+  const setBarHidden = (hide) => {
+    root.classList.toggle('bar-hidden', hide);
+    barToggle.setAttribute('aria-expanded', String(!hide));
+    barToggle.setAttribute('aria-label', barToggle.dataset[hide ? 'labelShow' : 'labelHide']);
+    barToggle.title = barToggle.getAttribute('aria-label');
+    try { localStorage.setItem('jsl-bar-hidden', hide ? '1' : '0'); } catch (e) { /* preference is optional */ }
+  };
+  barToggle.addEventListener('click', () => setBarHidden(barToggle.getAttribute('aria-expanded') === 'true'));
+  try { setBarHidden(localStorage.getItem('jsl-bar-hidden') === '1'); } catch (e) { setBarHidden(false); }
   const qnavToggle = document.getElementById('qnav-toggle');
   qnavToggle.addEventListener('click', () => {
     const open = qnavToggle.getAttribute('aria-expanded') !== 'true';

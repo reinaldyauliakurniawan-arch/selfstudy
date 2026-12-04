@@ -53,6 +53,7 @@ foreach ($questions as $q) {
         <span class="visually-hidden" id="timer-live" aria-live="polite"></span>
       <?php endif ?>
       <span class="pill num" aria-hidden="true"><?= icon('grid') ?><span id="q-counter">1 / <?= $total ?></span></span>
+      <button type="button" class="chip-btn bar-toggle" id="bar-toggle" aria-expanded="true" aria-label="<?= e(t('exam.bar_hide')) ?>" data-label-hide="<?= e(t('exam.bar_hide')) ?>" data-label-show="<?= e(t('exam.bar_show')) ?>"><?= icon('chevron-down') ?></button>
       <?php if ($previewOf): ?>
       <?php elseif ($isToefl && !$isLastSection): ?>
         <button class="btn btn-primary btn-sm" type="button" id="btn-finish"><?= e(t('exam.finish_section')) ?></button>

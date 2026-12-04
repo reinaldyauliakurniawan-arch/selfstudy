@@ -615,6 +615,15 @@ body.exam-body { background: var(--green-50); }
 .timer { font-size: 13px; padding: 0 12px; }
 .save-state { min-width: 0; font-size: 12px; }
 .exam-bar .btn-sm { min-height: 32px; font-size: 13px; }
+.bar-toggle { width: 32px; min-height: 32px; padding: 0; justify-content: center; }
+.bar-toggle .icon { width: 16px; height: 16px; transform: rotate(180deg); transition: transform .2s cubic-bezier(.2, 0, 0, 1); }
+/* Hidden top bar: only the tools stay, as floating glass pills at the top right. */
+#exam.bar-hidden .exam-bar { background: transparent; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; }
+#exam.bar-hidden .exam-brand, #exam.bar-hidden .seg { display: none; }
+#exam.bar-hidden .exam-bar-inner { min-height: 0; padding-top: 8px; padding-bottom: 0; justify-content: flex-end; }
+#exam.bar-hidden .exam-tools { pointer-events: auto; padding: 4px; border-radius: 999px; background: var(--chrome); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(188, 202, 194, 0.5); box-shadow: var(--shadow-md); }
+#exam.bar-hidden .bar-toggle .icon { transform: none; }
+#exam.bar-hidden .exam-layout { padding-top: 8px; }
 @media (max-width: 1023px) { .seg { order: 3; flex-basis: 100%; justify-content: flex-start; } }
 @media (max-width: 639px) { .hide-sm, .exam-sep { display: none; } .exam-bar-inner { padding: 8px 16px; } .exam-title strong { max-width: 50vw; } }
 
