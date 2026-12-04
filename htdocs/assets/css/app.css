@@ -720,3 +720,5 @@ body.exam-body { background: var(--green-50); }
   .topbar, .exam-bar, .exam-footer { background: var(--green-50); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (prefers-reduced-motion: reduce) { .opt:active { transform: none; } }
+.temp-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; padding: 12px 16px; }
+.temp-bar p { margin: 0; }

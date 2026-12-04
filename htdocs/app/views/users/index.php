@@ -23,6 +23,17 @@ $openAdd = isset($_GET['add']) && $errors;
   <button class="btn btn-secondary" type="submit"><?= e(t('common.filter')) ?></button>
 </form>
 
+<?php if ($tempCount): ?>
+<div class="card temp-bar">
+  <p><?= e(t('users.temp_count', ['n' => $tempCount])) ?></p>
+  <form method="post" action="<?= e(url('users/reset_temp')) ?>" data-confirm="confirm-reset-temp"><?= csrf_field() ?><input type="hidden" name="role" value="<?= e($role) ?>"><input type="hidden" name="q" value="<?= e($search) ?>"><button class="btn btn-secondary btn-sm" type="submit"><?= e(t('users.reset_temp')) ?></button></form>
+  <dialog id="confirm-reset-temp" aria-labelledby="crt-temp"><form method="dialog">
+    <div class="dialog-body"><h2 id="crt-temp"><?= e(t('users.reset_temp_title')) ?></h2><p><?= e(t('users.reset_temp_confirm', ['n' => $tempCount])) ?></p></div>
+    <div class="dialog-actions"><button class="btn btn-secondary" value="cancel"><?= e(t('common.cancel')) ?></button><button class="btn btn-primary" value="ok"><?= e(t('users.reset_temp')) ?></button></div>
+  </form></dialog>
+</div>
+<?php endif ?>
+
 <?php if (!$rows): ?>
   <?= empty_state(t('users.empty')) ?>
 <?php else: ?>

@@ -19,9 +19,44 @@ function users_index(): void
     }
     $p = paginate((int) q_val("SELECT COUNT(*) FROM users WHERE $where", $params));
     $rows = q_all("SELECT id, name, username, role, is_active, must_change_password, last_login_at FROM users WHERE $where ORDER BY name LIMIT {$p['limit']} OFFSET {$p['offset']}", $params);
+    $tempCount = (int) q_val("SELECT COUNT(*) FROM users WHERE $where AND must_change_password = 1 AND is_active = 1 AND id <> ?", [...$params, uid()]);
     $creds = $_SESSION['new_creds'] ?? [];
     unset($_SESSION['new_creds']);
-    render('users/index', compact('rows', 'p', 'role', 'search', 'creds'), t('nav.users'));
+    render('users/index', compact('rows', 'p', 'role', 'search', 'creds', 'tempCount'), t('nav.users'));
+}
+
+/** Bulk reset for accounts still on a temporary password (the admin lost the list). */
+function users_reset_temp(): void
+{
+    require_role('admin');
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        abort(405);
+    }
+    $role = in_array(in_str('role'), ['admin', 'tutor', 'student'], true) ? in_str('role') : '';
+    $search = in_str('q');
+    $where = 'must_change_password = 1 AND is_active = 1 AND id <> ?';
+    $params = [uid()];
+    if ($role) {
+        $where .= ' AND role = ?';
+        $params[] = $role;
+    }
+    if ($search !== '') {
+        $where .= ' AND (name LIKE ? OR username LIKE ?)';
+        $params[] = '%' . $search . '%';
+        $params[] = '%' . $search . '%';
+    }
+    // shortcut: 150 per click keeps bcrypt hashing under the host's 30 s limit; click again for the rest.
+    $users = q_all("SELECT id, name, username FROM users WHERE $where ORDER BY name LIMIT 150", $params);
+    $creds = [];
+    foreach ($users as $u) {
+        $pw = temp_password();
+        q('UPDATE users SET password_hash = ? WHERE id = ?', [password_hash($pw, PASSWORD_DEFAULT), $u['id']]);
+        q('DELETE FROM login_attempts WHERE username = ?', [$u['username']]);
+        $creds[] = ['name' => $u['name'], 'username' => $u['username'], 'password' => $pw];
+    }
+    $_SESSION['new_creds'] = $creds;
+    flash('success', t('users.reset_temp_done', ['n' => count($creds)]));
+    redirect('users/index', array_filter(['role' => $role, 'q' => $search]));
 }
 
 function _users_validate(string $name, string $username): array

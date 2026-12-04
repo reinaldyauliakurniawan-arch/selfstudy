@@ -139,6 +139,11 @@ return [
     'users.temp_pw' => 'Temporary password',
     'users.temp_password' => 'Temporary password',
     'users.creds_title' => 'New temporary passwords',
+    'users.temp_count' => '{n} account(s) still use a temporary password and have not chosen their own yet.',
+    'users.reset_temp' => 'Reset all at once',
+    'users.reset_temp_title' => 'Reset all temporary passwords?',
+    'users.reset_temp_confirm' => '{n} account(s) get a new temporary password. The old temporary passwords stop working. Download the new list right after.',
+    'users.reset_temp_done' => 'New temporary passwords for {n} account(s). Download the list below now.',
     'users.creds_note' => 'These passwords are shown only once. Download or copy them now.',
 
     // Programs + params
