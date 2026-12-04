@@ -50,12 +50,14 @@ Menu siswa: **Home**, **Tests**, **My Progress**, **Reports & Certificates**.
 **Saat mengerjakan**
 
 - Pilih jawaban dengan mengklik opsinya. Jawaban tersimpan otomatis (muncul tulisan **Saved**).
-- Pindah soal dengan **Previous** / **Next**, atau klik nomor soal di bagian **Questions**.
+- Pindah soal dengan **Previous** / **Next** di bar bawah, atau klik nomor soal di panel **Questions** di kiri. Bar bawah juga menunjukkan berapa soal yang sudah dijawab.
+- Untuk lompat ke section lain (Listening, Structure, Reading), klik nama section di bar atas.
 - Ragu? Klik **Flag for review**. Nomor soal itu akan diberi tanda bendera.
 - Di laptop bisa pakai keyboard: panah kiri/kanan untuk pindah soal, huruf A–E untuk memilih opsi.
 - Kalau koneksi putus atau halaman tertutup, buka lagi test-nya. Jawaban dan posisi soal terakhir masih ada.
 - Soal bacaan (reading) menampilkan teks di samping soal. Di HP, pindah antara bacaan dan soal lewat tab.
-- Soal listening memakai pemutar audio dari Google Drive.
+- Soal listening memakai pemutar audio dari Google Drive. Klik **Hide** di kartu audio untuk mengecilkannya. Audio tetap berbunyi selama disembunyikan.
+- Supaya layar lebih lega, panel **Questions** bisa disembunyikan dengan tombol **Hide**. Bar atas juga bisa disembunyikan dengan tombol panah di kanan atas. Timer, nomor soal, dan **Submit** tetap terlihat. Pilihan ini diingat browser sampai diubah lagi.
 
 **Mengirim jawaban**
 
@@ -194,7 +196,8 @@ Parameter yang sudah dipakai di report tidak bisa dihapus, hanya dinonaktifkan.
 ### 2. Users
 
 - **Add account**: isi **Full name**, **Username** (huruf kecil, angka, titik, atau garis bawah; 3–30 karakter), dan **Role**. Password sementara hanya tampil sekali. Klik **Download CSV** untuk menyimpannya.
-- **Reset password**: memberi password sementara baru kepada pengguna yang lupa password.
+- **Reset password**: memberi password sementara baru kepada pengguna yang lupa password. Password pengguna tidak bisa dilihat siapa pun, termasuk admin, karena aplikasi tidak menyimpan password aslinya. Jadi kalau lupa, solusinya selalu reset.
+- **Reset all at once**: muncul kalau ada akun yang masih memakai password sementara, misalnya admin lupa menyimpan daftar password setelah input banyak akun. Klik **Filter** dulu kalau hanya ingin role atau nama tertentu. Lalu klik tombolnya, dan semua akun itu mendapat password sementara baru. Akun yang sudah membuat password sendiri dan akun admin yang sedang login tidak ikut direset. Password sementara yang lama langsung tidak berlaku, jadi segera klik **Download CSV**. Satu klik maksimal 150 akun. Kalau lebih, download dulu, lalu klik lagi untuk sisanya.
 - **Deactivate**: menonaktifkan akun tanpa menghapus datanya.
 - Akun siswa biasanya dibuat otomatis lewat tabel enrollment (langkah 3).
 
