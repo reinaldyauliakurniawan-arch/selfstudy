@@ -16,6 +16,9 @@
   const panePassage = document.getElementById('pane-passage');
   const paneQuestions = document.getElementById('pane-questions');
   const paneTabs = document.getElementById('pane-tabs');
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+  const segBtns = [...document.querySelectorAll('[data-go-section]')];
   const storeKey = 'jsl-att-' + attemptId;
   const posKey = 'jsl-pos-' + attemptId + '-' + position; // reopen on the last viewed question
   let idx = 0;
@@ -33,6 +36,11 @@
     card.hidden = false;
     navBtns[idx].classList.add('current');
     navBtns[idx].setAttribute('aria-current', 'step');
+    navBtns[idx].scrollIntoView({ block: 'nearest' }); // keep the current tile visible in the navigator's own scroll box
+    document.getElementById('q-counter').textContent = (idx + 1) + ' / ' + cards.length;
+    btnPrev.disabled = idx === 0;
+    btnNext.disabled = idx === cards.length - 1;
+    segBtns.forEach((b) => b.toggleAttribute('aria-current', b.dataset.goSection === card.dataset.section));
     const pid = card.dataset.passage;
     const hasPassage = pid && pid !== '0';
     split.classList.toggle('has-passage', !!hasPassage);
@@ -65,9 +73,15 @@
   document.getElementById('tab-questions').addEventListener('click', () => selectPane('questions'));
 
   navBtns.forEach((b, i) => b.addEventListener('click', () => show(i, true)));
-  cards.forEach((c) => {
-    c.querySelector('[data-prev]').addEventListener('click', () => show(idx - 1, true));
-    c.querySelector('[data-next]').addEventListener('click', () => show(idx + 1, true));
+  segBtns.forEach((b) => b.addEventListener('click', () => show(+b.dataset.go, true)));
+  btnPrev.addEventListener('click', () => show(idx - 1, true));
+  btnNext.addEventListener('click', () => show(idx + 1, true));
+  const qnavToggle = document.getElementById('qnav-toggle');
+  qnavToggle.addEventListener('click', () => {
+    const open = qnavToggle.getAttribute('aria-expanded') !== 'true';
+    qnavToggle.setAttribute('aria-expanded', String(open));
+    qnavToggle.textContent = L[open ? 'exam.hide' : 'exam.show'];
+    document.getElementById('qnav-body').hidden = !open;
   });
 
   document.addEventListener('keydown', (e) => {
@@ -108,6 +122,9 @@
       flag.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>';
       navBtns[i].appendChild(flag);
     } else if (card.dataset.flag !== '1' && flag) flag.remove();
+    const done = cards.filter(isAnswered).length;
+    document.getElementById('progress-fill').style.width = Math.round(done / cards.length * 100) + '%';
+    document.getElementById('progress-text').textContent = L['exam.answered_progress'].replace('{n}', done).replace('{total}', cards.length);
     navBtns[i].setAttribute('aria-label', navBtns[i].getAttribute('aria-label').replace(/ \(.*\)$/, '') + (card.dataset.flag === '1' ? ' (' + L['exam.flag'] + ')' : ''));
   }
   function queue(qid, patch) {
