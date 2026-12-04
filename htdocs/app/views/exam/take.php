@@ -86,21 +86,27 @@ foreach ($questions as $q) {
   </aside>
 
   <div class="exam-content">
+    <?php $listening = array_filter($passages, fn($p) => $p['type'] === 'listening'); if ($listening): require_once APP_DIR . '/lib/drive.php'; ?>
+    <div class="island" id="island" hidden>
+      <?php foreach ($listening as $p): ?>
+      <section class="island-item" data-island="<?= (int) $p['id'] ?>" hidden aria-label="<?= e($p['title'] ?: t('passage.type_listening')) ?>">
+        <p class="island-label"><?= icon('audio') ?><span><?= e($p['title'] ?: t('passage.type_listening')) ?></span></p>
+        <?= drive_player((string) $p['drive_file_id'], $p['title'] ?: t('passage.type_listening')) ?>
+      </section>
+      <?php endforeach ?>
+    </div>
+    <?php endif ?>
     <div class="tabs pane-tabs" role="tablist" id="pane-tabs" hidden>
       <button type="button" role="tab" id="tab-passage" aria-controls="pane-passage" aria-selected="false"><?= e(t('exam.reading')) ?></button>
       <button type="button" role="tab" id="tab-questions" aria-controls="pane-questions" aria-selected="true"><?= e(t('exam.questions_tab')) ?></button>
     </div>
     <div class="split" id="split">
       <div class="pane pane-passage" id="pane-passage" role="tabpanel" aria-labelledby="tab-passage" hidden>
-        <?php foreach ($passages as $p): ?>
-        <section class="xcard" data-passage="<?= (int) $p['id'] ?>" hidden aria-label="<?= e($p['title'] ?: t('passage.type_' . $p['type'])) ?>">
-          <p class="eyebrow"><?= e(t('passage.type_' . $p['type'])) ?></p>
+        <?php foreach ($passages as $p): if ($p['type'] !== 'reading') continue; ?>
+        <section class="xcard" data-passage="<?= (int) $p['id'] ?>" hidden aria-label="<?= e($p['title'] ?: t('passage.type_reading')) ?>">
+          <p class="eyebrow"><?= e(t('passage.type_reading')) ?></p>
           <?php if ($p['title']): ?><h2><?= e($p['title']) ?></h2><?php endif ?>
-          <?php if ($p['type'] === 'reading'): ?>
-            <div class="passage-text"><?= render_passage_lines((string) $p['body_text']) ?></div>
-          <?php else: require_once APP_DIR . '/lib/drive.php'; ?>
-            <div class="audio-box"><?= drive_player((string) $p['drive_file_id'], $p['title'] ?: t('passage.type_listening')) ?></div>
-          <?php endif ?>
+          <div class="passage-text"><?= render_passage_lines((string) $p['body_text']) ?></div>
         </section>
         <?php endforeach ?>
       </div>

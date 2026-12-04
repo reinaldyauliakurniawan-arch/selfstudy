@@ -42,7 +42,15 @@
     btnNext.disabled = idx === cards.length - 1;
     segBtns.forEach((b) => b.toggleAttribute('aria-current', b.dataset.goSection === card.dataset.section));
     const pid = card.dataset.passage;
-    const hasPassage = pid && pid !== '0';
+    // Listening audio floats in the island above the question; only reading passages use the split view.
+    const island = document.getElementById('island');
+    const islandItem = island && island.querySelector('[data-island="' + pid + '"]');
+    if (island) {
+      island.style.top = (document.querySelector('.exam-bar').offsetHeight + 8) + 'px'; // float just under the real header height
+      island.querySelectorAll('[data-island]').forEach((s) => { s.hidden = s !== islandItem; });
+      island.hidden = !islandItem;
+    }
+    const hasPassage = pid && pid !== '0' && !!panePassage.querySelector('[data-passage="' + pid + '"]');
     split.classList.toggle('has-passage', !!hasPassage);
     panePassage.hidden = !hasPassage;
     paneTabs.hidden = !hasPassage;
