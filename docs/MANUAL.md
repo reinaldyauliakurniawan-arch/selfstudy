@@ -44,7 +44,7 @@ Menu siswa: **Home**, **Tests**, **My Progress**, **Reports & Certificates**.
 2. Klik kartu test. Halaman awal menampilkan jumlah soal, waktu, dan sisa kesempatan (attempt).
 3. Kalau tersedia, pilih cara mengerjakan:
    - **Practice mode**: tanpa timer, boleh ditinggal dan dilanjutkan kapan saja.
-   - **Timed mode**: dengan timer, seperti ujian sungguhan. Saat waktu habis, jawaban dikirim otomatis.
+   - **Timed mode**: dengan timer, seperti ujian sungguhan. Timer tetap berjalan walau halaman ditutup atau ditinggal lewat **Save & exit**, dan saat waktu habis jawaban dikirim otomatis. Kalau mau mengerjakan dengan jeda, pilih **Practice mode**.
 4. Klik **Start**.
 
 **Saat mengerjakan**

@@ -318,7 +318,11 @@ dialog[open]::backdrop { animation: fade-in .22s ease-out; }
 .blank { display: inline-block; width: 80px; height: 1.2em; border: 1.5px solid var(--border-input); border-radius: 4px; vertical-align: -0.2em; background: var(--white); }
 
 /* Passage */
-.passage-text { font-size: 17px; line-height: 1.7; max-width: 68ch; }
+/* .fixed lines never wrap, so the every-5 line numbers match the source; narrow screens scroll sideways. */
+.passage-text { font-size: 17px; line-height: 1.7; overflow-x: auto; container-type: inline-size; }
+/* Longest source line is ~75 chars: shrink the type so it fits the pane, down to 12px. */
+.passage-lines.fixed { font-size: clamp(12px, calc((100cqi - 40px) / 42), 17px); }
+.passage-lines.fixed .lt { white-space: nowrap; }
 .passage-lines { list-style: none; margin: 0; padding: 0; }
 .passage-lines li { display: grid; grid-template-columns: 32px 1fr; gap: 8px; }
 .passage-lines .ln { color: var(--muted); font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; padding-top: 3px; user-select: none; }

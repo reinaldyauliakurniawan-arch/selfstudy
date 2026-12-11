@@ -455,7 +455,7 @@ return [
     'exam.practice' => 'Practice mode',
     'exam.practice_desc' => 'No timer. Leave and continue any time',
     'exam.timed' => 'Timed mode',
-    'exam.timed_desc' => 'With a timer, like the real test',
+    'exam.timed_desc' => 'With a timer, like the real test. The timer keeps running if you leave, and answers are submitted when time is up',
     'exam.timer_on' => 'This test is timed. The timer keeps running if you close the page.',
     'exam.no_attempts_left' => 'You have used all attempts for this test.',
     'exam.no_questions' => 'This test has no questions yet.',

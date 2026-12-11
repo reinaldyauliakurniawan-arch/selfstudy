@@ -208,7 +208,9 @@ function render_text(?string $s): string
 function render_passage_lines(string $text): string
 {
     $lines = explode("\n", str_replace(["\r\n", "\r"], "\n", $text));
-    $out = '<ol class="passage-lines">';
+    // Book-style passages (short lines) keep each line unwrapped so the numbers match; pasted paragraphs still wrap.
+    $fixed = max(array_map('mb_strlen', $lines)) <= 90;
+    $out = '<ol class="passage-lines' . ($fixed ? ' fixed' : '') . '">';
     foreach ($lines as $i => $line) {
         $n = $i + 1;
         $num = $n % 5 === 0 ? (string) $n : '';
